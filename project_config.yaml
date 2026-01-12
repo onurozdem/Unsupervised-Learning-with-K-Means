@@ -1,0 +1,26 @@
+datasets:
+  data_platform: uci
+  uci_dataset_name: Online Retail II
+  path: Datasets
+  generate_features:
+    - recency
+    - frequency
+    - monetary
+  skewness:
+    control_method: Fisher-Pearson
+  none_control_features:
+    - Customer ID
+    - Price
+    - Quantity
+  negative_control_features:
+    - Price
+    - Quantity
+  drop_feature_with_control_char:
+    Invoice:
+      - c
+project:
+  work_directory:
+model:
+  k-means:
+    k_min: 2
+    k_max: 10
