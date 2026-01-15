@@ -1,14 +1,19 @@
 import pandas as pd
 
-def read_train_test_data(work_directory):
+def read_generated_data(data_path):
     """
-    numpy olarak kaydedilmiş eğitim ve test verilerinin okunup modele hazır hale getirildiği fonksiyon
-    :param work_directory: config dosyasından gelen projenin çalışma dizini
-    :return: eğitim ve test veri setlerinin tensorflow tensörü olarak döndürür
+    yeni oluşturulmuş özelliklerle kaydedilmiş veri setini okur
+    :param data_path: verinin olduğu dizin
+    :return: okunmuş dosyanın verisi dataframe olarak döner
     """
-    X_train = pd.read_csv(work_directory + "/Datasets/X_train.csv", index_col=0)
-    y_train = pd.read_csv(work_directory + "/Datasets/y_train.csv", index_col=0)
-    X_test = pd.read_csv(work_directory + "/Datasets/X_test.csv", index_col=0)
-    y_test = pd.read_csv(work_directory + "/Datasets/y_test.csv", index_col=0)
+    print("\nGenerated data okunuyor...")
+    return pd.read_csv(data_path + "/generated_data.csv", index_col=0)
 
-    return X_train, y_train, X_test, y_test
+def read_normalized_data(data_path):
+    """
+    ynormalize edilip kaydedilmiş veri setini okur
+    :param data_path: verinin olduğu dizin
+    :return: okunmuş dosyanın verisi dataframe olarak döner
+    """
+    print("\nNormalize edilmiş veri okunuyor...")
+    return pd.read_csv(data_path + "/generated_data.csv", index_col=0)

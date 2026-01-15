@@ -1,11 +1,80 @@
 # Unsupervised-Learning-with-K-Means
-veri özellikleri bakıldığında quantity negatif olmaması gerekirken negati, price da aynı şekilde customer ID de none lar var
 
-InvoiceNo: Invoice number. Nominal. A 6-digit integral number uniquely assigned to each transaction. If this code starts with the letter 'c', it indicates a cancellation. 
-StockCode: Product (item) code. Nominal. A 5-digit integral number uniquely assigned to each distinct product. 
-Description: Product (item) name. Nominal. 
-Quantity: The quantities of each product (item) per transaction. Numeric.	
-InvoiceDate: Invice date and time. Numeric. The day and time when a transaction was generated. 
-UnitPrice: Unit price. Numeric. Product price per unit in sterling (Â£). 
-CustomerID: Customer number. Nominal. A 5-digit integral number uniquely assigned to each customer. 
-Country: Country name. Nominal. The name of the country where a customer resides.
+Bir e-ticaret sitesinin 2 yıllık işlemlerini içeren Online Retail II - UCI Machine Learning Repository veri kümesi üzerinde k-Means ile müşteri segmentasyonu yapılacaktır.
+
+## Gereklilikler
+Bu proje Python 3.12.12 ile geliştirilmiştir.
+kütüphane kurulumları projenin ana dizininde yer alan requirements.txt ile ```pip install -r requirements.txt``` komutuyla sağlanmaktadır.
+
+## Kabuller
+Bu proje sadece bir uci veri seti ve excel formatında çalışmaktadır. Başka veri setleri için UCI ise DataGetting sınıfının içine url güncellenerek eğer başka kaynaksa ilgili geliştirme yapılmalıdır.
+
+k-Means için denenmesi istenen küme sayıları k_min ve k_max olarak belirlenmelidir.
+
+Veri ön işlemedeki kontrollerdeki özellikler dğeiştirilmek istenen ilgili işlem için uygun dğeişken güncellenmelidir.
+
+Çarpıklık için skewness tolerans ihtiyaca yönelik güncellenmelidir.
+
+Projenin ayarları çalıştırmadan önce project_config.yaml üzerinden değiştirilebilir.
+
+## Çalıştırma
+Verinin çekilip, ön işlenmesi ve eğitim test için parçalanması amaçlı ilk olarak:
+
+```python data_processes.py```
+
+komutu çalıştırılır.
+
+
+Sonrasında, ideal küme sayısının tespiti için elbow ve silhouette skorlarının hesaplanması için 
+
+```python train_model.py```
+
+komutu çalıştırılır.
+
+
+Son olarak da, tespit edilen idel küme sayısı project_config.yaml üzerinde güncellendikten sonra kümelerin oluşturulması için 
+
+```python run_model.py```
+
+komutu çalıştırılır.
+
+
+
+## Dosya Yapısı
+```
+ |- DataProcesses/
+    |- DataGetting.py
+    |- DataPreprocessing.py
+    |- DataProcessing.py
+    |- FeatureEngineering.py
+ |- Datasets/
+    |- UCITemp/
+        |- empty.csv
+ |- Evaluation
+    |- FinalResult.py
+    |- Skewness.py
+ |- Models
+    |- KMeans.py
+ |- Report
+    |- MakinaOgrenmesiFinalOdevOnurOzdemir.pdf
+ |- Results
+    |- ElbowSilhouette.png
+    |- FirstElbowSilhouette.png
+    |- FirstPCA.png
+    |- PCA.png
+    |- RFMDist.png
+ |- Utils  
+    |- ConfigParser.py
+    |- DataReader.py
+ |- Visualization
+    |- Distribution.py
+    |- ElbowSilhouette.py
+    |- PCA.py
+ |- .gitignore
+ |- data_processes.py
+ |- project_config.yaml
+ |- README.md
+ |- requirements.txt
+ |- run_model.py
+ |- train_model.py
+```

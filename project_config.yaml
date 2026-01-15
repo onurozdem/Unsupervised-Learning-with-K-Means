@@ -8,6 +8,7 @@ datasets:
     - monetary
   skewness:
     control_method: Fisher-Pearson
+    tolerance: 1.1
   none_control_features:
     - Customer ID
     - Price
@@ -18,9 +19,15 @@ datasets:
   drop_feature_with_control_char:
     Invoice:
       - c
+  data_type_control:
+    Customer ID: int
+    Quantity: int
+    Price: int
 project:
   work_directory:
 model:
   k-means:
     k_min: 2
     k_max: 10
+    k_ideal: 5
+    monetary_threshold: 40000
